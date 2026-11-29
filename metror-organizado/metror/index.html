@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Linhas, estações, mapa e planejador de rota do metrô e dos trens metropolitanos de São Paulo."
+    />
+    <title>MetroR – Mobilidade começa com boa informação</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <button class="skip" id="sk">Pular para o conteúdo</button>
+    <div id="of" class="hid" role="status">
+      Sem internet: busca, linhas, mapa e rotas continuam funcionando.
+    </div>
+    <header>
+      <div class="w">
+        <a class="logo" href="#home"><i>M</i>MetroR</a>
+        <nav aria-label="Principal">
+          <a href="#mapa" data-n="mapa">Mapa</a><a href="#sobre" data-n="sobre">Sobre o projeto</a
+          ><a class="cta" href="#contato" data-n="contato">Fale conosco</a
+          ><button class="th" id="th" aria-label="Alternar tema claro/escuro">◐</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="v-home">
+      <section class="hero">
+        <div class="w">
+          <div>
+            <div class="eb">Sua cidade em movimento</div>
+            <h1>Chegue mais longe.<br /><span class="soft">Sem perder tempo.</span></h1>
+            <p>
+              Consulte linhas, estações e planeje seu trajeto de metrô e trem de um jeito simples e
+              direto.
+            </p>
+            <div class="srch">
+              <input
+                id="q"
+                placeholder="Busque uma estação"
+                autocomplete="off"
+                aria-label="Buscar estação"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="res"
+                aria-autocomplete="list"
+              />
+              <div class="res hid" id="res" role="listbox" aria-label="Resultados da busca"></div>
+            </div>
+            <div id="fv" class="chips" style="margin-top: 14px; max-width: 420px"></div>
+          </div>
+          <div class="stat">
+            <div>
+              <span class="ok"></span><b style="font-size: 12px">Dados de referência carregados</b>
+            </div>
+            <div class="n" id="nl">13</div>
+            <div class="eb">
+              <span id="ne"></span> estações mapeadas em <span id="nl2"></span> linhas
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="mapa">
+        <div class="w grid">
+          <div class="card">
+            <div class="eb">Rede MetroR</div>
+            <h2 style="font-size: 22px">Explore as linhas</h2>
+            <div class="chips" id="vw">
+              <button class="vb on" data-v="l">Linhas</button
+              ><button class="vb" data-v="m">Mapa</button>
+            </div>
+            <div id="pl">
+              <div class="chips" id="chips"></div>
+              <div id="li"></div>
+              <div class="lst" id="lst"></div>
+              <details class="note" style="margin-top: 12px">
+                <summary style="cursor: pointer; font-weight: 700">
+                  Linhas em obras e em projeto
+                </summary>
+                <ul style="margin: 10px 0 0; padding-left: 18px">
+                  <li>
+                    <b>Linha 6-Laranja</b> (Brasilândia–São Joaquim, 15 estações): 6 já funcionam em
+                    operação assistida; Brasilândia e Itaberaba-Hospital Vila Penteado estão
+                    previstas até o fim de 2026 e a linha completa em 2027.
+                  </li>
+                  <li>
+                    <b>Linha 14-Ônix</b> (Santo André–Guarulhos pela zona leste): em projeto. O
+                    governo confirmou que será um VLT.
+                  </li>
+                  <li>
+                    <b>Linha 16-Violeta</b> (Cidade Tiradentes até a região central): em
+                    licenciamento ambiental, com primeira fase prevista para 2035.
+                  </li>
+                  <li>
+                    <b>Trem Intercidades</b> (São Paulo–Campinas): obras iniciadas, operação
+                    prevista para 2031.
+                  </li>
+                  <li>Também em estudo: linhas 19-Celeste, 20-Rosa, 21-Vinho e 22-Marrom.</li>
+                </ul>
+                <p style="margin: 8px 0 0">Datas são previsões do governo e podem mudar.</p>
+              </details>
+            </div>
+            <div id="pm" class="hid">
+              <div class="chips">
+                <button class="sb on" data-s="d">Mapa MetroR</button
+                ><button class="sb" data-s="o">Mapa oficial</button
+                ><a
+                  class="sb"
+                  href="https://www.metro.sp.gov.br/wp-content/uploads/2026/07/mapa-da-rede.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  style="text-decoration: none"
+                  >PDF ↗</a
+                >
+              </div>
+              <div class="chips">
+                <button class="sb" data-z="-1" aria-label="Diminuir zoom">−</button
+                ><button class="sb" data-z="0">100%</button
+                ><button class="sb" data-z="1" aria-label="Aumentar zoom">+</button>
+              </div>
+              <div id="om" class="hid">
+                <div
+                  style="
+                    overflow: auto;
+                    max-height: 440px;
+                    border: 1px solid var(--ln);
+                    border-radius: 8px;
+                    background: #fff;
+                  "
+                >
+                  <div id="ol" style="padding: 22px; text-align: center; background: var(--sage)">
+                    <button class="btn" id="lo">Carregar mapa oficial (160 KB)</button>
+                    <p class="note" style="margin-top: 12px">
+                      Para economizar internet, a imagem só é baixada se você tocar aqui. O mapa
+                      MetroR ao lado funciona sem baixar nada a mais.
+                    </p>
+                  </div>
+                  <img
+                    id="mi"
+                    class="hid"
+                    decoding="async"
+                    alt="Mapa oficial da rede metroferroviária de São Paulo, março de 2026"
+                    data-src="/_blob/6acbc0f3a55bdecd7812ce2b74a92c2d"
+                    style="width: 100%; display: block"
+                  />
+                </div>
+                <div class="note">
+                  Mapa oficial do Metrô de SP (março de 2026), sem escala. Use + e − para ampliar e
+                  role para navegar.
+                </div>
+              </div>
+              <div id="dg">
+                <div
+                  id="sv"
+                  role="region"
+                  aria-label="Mapa da rede. Para navegar por teclado, use a visão Linhas."
+                  tabindex="0"
+                  style="
+                    overflow: auto;
+                    max-height: 70vh;
+                    -webkit-overflow-scrolling: touch;
+                    border: 1px solid var(--ln);
+                    border-radius: 8px;
+                    background: var(--card);
+                  "
+                ></div>
+                <div class="note">
+                  Mapa redesenhado pelo MetroR a partir do mapa oficial (março de 2026), sem escala.
+                  Toque numa estação para ver detalhes. Use + para ampliar e mostrar todos os nomes.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card" id="st"></div>
+        </div>
+      </section>
+
+      <section class="plan">
+        <div class="w">
+          <div>
+            <div class="eb">Planeje seu caminho</div>
+            <h2>De onde você vem?<br />Para onde vai?</h2>
+            <p style="color: var(--mut); font-size: 13px">
+              Escolha a origem e o destino para ver uma sugestão de trajeto pela rede, com
+              baldeações.
+            </p>
+          </div>
+          <div class="f">
+            <label
+              ><span class="eb">Origem</span
+              ><select id="o"></select></label
+            ><button
+              class="btn"
+              id="sw"
+              aria-label="Inverter origem e destino"
+              style="padding: 12px 14px; background: var(--sage); color: var(--ink)"
+            >
+              ⇅</button
+            ><label
+              ><span class="eb">Destino</span
+              ><select id="d"></select></label
+            ><label
+              ><span class="eb">Preferência</span
+              ><select id="pf">
+                <option value="6">Mais rápida</option>
+                <option value="25">Menos baldeações</option>
+              </select></label
+            ><button class="btn" id="go">Traçar rota <b>→</b></button>
+          </div>
+          <div id="rota" class="card hid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <main id="v-sobre" class="hid">
+      <section class="big">
+        <div class="w">
+          <div>
+            <div class="eb">Sobre o projeto</div>
+            <h1>Informação que<br /><span class="soft">move pessoas.</span></h1>
+          </div>
+          <p>
+            O MetroR nasceu para tornar o transporte sobre trilhos mais fácil de entender, consultar
+            e usar todos os dias.
+          </p>
+        </div>
+      </section>
+      <section class="dark">
+        <div class="w">
+          <div>
+            <div class="eb" style="color: #c8f23a">01 · Nossa proposta</div>
+            <h2>Menos incerteza.<br />Mais autonomia.</h2>
+          </div>
+          <p>
+            Reunimos em uma experiência clara as informações de que o passageiro precisa: linhas,
+            estações, conexões e sugestões de trajeto. Quando fontes confiáveis estiverem
+            disponíveis, o MetroR também mostrará a posição dos trens, previsões de chegada, atrasos
+            e lotação.
+          </p>
+        </div>
+      </section>
+      <div class="w three">
+        <div>
+          <div class="eb">01</div>
+          <h3>Clareza primeiro</h3>
+          <p>Informações complexas traduzidas em uma interface simples, legível e acessível.</p>
+        </div>
+        <div>
+          <div class="eb">02</div>
+          <h3>Dados responsáveis</h3>
+          <p>
+            Só publicamos informações operacionais quando sua origem e confiabilidade puderem ser
+            verificadas.
+          </p>
+        </div>
+        <div>
+          <div class="eb">03</div>
+          <h3>Feito para a rotina</h3>
+          <p>Uma ferramenta direta para ajudar decisões reais antes e durante cada deslocamento.</p>
+        </div>
+      </div>
+      <div class="w" style="padding-bottom: 36px">
+        <p class="note">
+          <b>Fonte dos dados.</b> Linhas, estações e conexões foram montadas a partir do mapa
+          oficial da rede (março de 2026) e conferidas manualmente. A Linha 6, a estação Washington
+          Luís (Linha 17) e as operadoras seguem notícias oficiais e da imprensa até 26/11/2026.
+          Horários, chegadas e lotação ainda são estimativas demonstrativas. Viu algo errado?
+          <a href="#contato" style="color: inherit">Avise em Fale conosco</a>.
+        </p>
+      </div>
+      <section class="band">
+        <div class="w two">
+          <div style="display: grid; place-items: center; min-height: 200px">
+            <div
+              style="
+                width: 80px;
+                height: 80px;
+                border-radius: 16px;
+                background: var(--dk);
+                color: var(--lime);
+                display: grid;
+                place-items: center;
+                font-size: 36px;
+                font-weight: 700;
+                box-shadow:
+                  0 0 0 40px #14201d0d,
+                  0 0 0 80px #14201d08;
+              "
+            >
+              M
+            </div>
+          </div>
+          <div>
+            <div class="eb">Próximos passos</div>
+            <h2>Uma plataforma<br />em constante evolução.</h2>
+            <p>
+              O projeto crescerá conforme novas integrações e fontes oficiais se tornarem
+              disponíveis, sempre preservando a transparência sobre a origem dos dados.
+            </p>
+            <a class="btn" href="#mapa">Explorar o mapa <b>→</b></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="v-contato" class="hid">
+      <section class="big">
+        <div class="w">
+          <div>
+            <div class="eb">Fale conosco</div>
+            <h1>Vamos construir<br /><span class="soft">juntos.</span></h1>
+          </div>
+          <p>
+            Tem uma dúvida, sugestão ou encontrou algo que podemos melhorar? Queremos ouvir você.
+          </p>
+        </div>
+      </section>
+      <section class="band">
+        <div class="w two" style="align-items: start">
+          <div>
+            <div class="eb">Canais de contato</div>
+            <h2>Escolha como<br />quer conversar.</h2>
+            <p>
+              Este é um projeto independente desenvolvido por pessoas que acreditam no poder da
+              tecnologia para melhorar a mobilidade urbana.
+            </p>
+            <a class="cl" href="mailto:ola@metror.app"
+              ><span class="eb">E-mail</span><br /><b>ola@metror.app</b></a
+            ><a class="cl" href="#contato"
+              ><span class="eb">Projeto</span><br /><b>GitHub / MetroR</b></a
+            >
+          </div>
+          <div class="card" style="padding: 26px">
+            <div class="g2">
+              <label
+                ><span>Seu nome</span
+                ><input
+                  id="cn"
+                  autocomplete="name"
+                  placeholder="Como podemos chamar você?" /></label
+              ><label
+                ><span>Seu e-mail</span
+                ><input id="ce" type="email" autocomplete="email" placeholder="voce@exemplo.com"
+              /></label>
+            </div>
+            <label
+              ><span>Assunto</span
+              ><select id="ca">
+                <option value="">Selecione um assunto</option>
+                <option>Dúvida</option>
+                <option>Sugestão</option>
+                <option>Erro nos dados</option>
+                <option>Parceria</option>
+              </select></label
+            >
+            <label
+              ><span>Mensagem</span
+              ><textarea id="cm" rows="4" placeholder="Conte para a gente..."></textarea></label
+            ><br /><button class="btn" id="send">Enviar mensagem <b>→</b></button>
+            <div id="msg" role="status"></div>
+          </div>
+        </div>
+      </section>
+      <section class="w" style="padding: 56px 20px">
+        <div class="eb">Quem faz</div>
+        <h2>Um projeto feito por quem vive a cidade.</h2>
+        <p style="color: var(--mut); font-size: 14px; max-width: 480px">
+          Design, tecnologia e mobilidade unidos para criar uma experiência mais humana para todos
+          os passageiros.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="w">
+        <div>
+          <div>
+            <a class="logo" href="#home" style="margin: 0"><i>M</i>MetroR</a>
+            <p>Mobilidade começa<br />com boa informação.</p>
+          </div>
+          <div>
+            <div class="eb">Navegue</div>
+            <a href="#mapa">Mapa da rede</a><a href="#sobre">Sobre o projeto</a
+            ><a href="#contato">Fale conosco</a>
+          </div>
+          <div class="pill">
+            <span class="ok"></span><b>Projeto em desenvolvimento</b><br /><small
+              >Horários e lotação são estimativas demonstrativas.</small
+            >
+          </div>
+        </div>
+        <small style="display: block; padding-top: 16px"
+          >© 2026 MetroR · Linhas e estações conforme dados públicos de referência; confira sempre
+          os canais oficiais.</small
+        >
+      </div>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/estado.js"></script>
+    <script src="js/linhas.js"></script>
+    <script src="js/busca.js"></script>
+    <script src="js/mapa.js"></script>
+    <script src="js/rotas.js"></script>
+    <script src="js/contato.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
